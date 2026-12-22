@@ -1,0 +1,62 @@
+# Bench test on a classic ESP32 dev board (any GPIO0..31 works for SWIM).
+esphome:
+  name: stm8-dimmer-test
+  friendly_name: LED Dimmer
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+external_components:
+  - source:
+      type: local
+      path: components
+
+logger:
+api:
+ota:
+  - platform: esphome
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+stm8_dimmer:
+  id: dimmer
+  pin: GPIO4            # -> SWIM (PD1). External 680R-1k pull-up to STM8 VDD required.
+  update_interval: 500ms
+  # short_pulse: 330ns  # tune if you see NACK / parity errors
+
+light:
+  - platform: stm8_dimmer
+    stm8_dimmer_id: dimmer
+    name: Light
+
+sensor:
+  - platform: stm8_dimmer
+    stm8_dimmer_id: dimmer
+    target_level:
+      name: Target level
+    current_level:
+      name: Current level
+    dip_switch:
+      name: Current preset (DIP)
+  # Long-run health: a reboot shows as uptime dropping to 0 in HA history.
+  - platform: uptime
+    name: Uptime
+    update_interval: 60s
+
+# Why the ESP last rebooted (e.g. brownout), recorded in HA history.
+debug:
+  update_interval: 60s
+
+text_sensor:
+  - platform: debug
+    reset_reason:
+      name: Reset reason
+
+binary_sensor:
+  - platform: stm8_dimmer
+    stm8_dimmer_id: dimmer
+    connected:
+      name: SWIM connected

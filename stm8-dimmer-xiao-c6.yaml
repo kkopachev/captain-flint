@@ -1,0 +1,103 @@
+# Target setup: Seeed XIAO ESP32-C6 inside the lamp, on the dimmer's JP4
+# (SWIM) header through a BSS138 level shifter. See README for wiring.
+esphome:
+  name: stm8-dimmer
+  friendly_name: LED Dimmer
+
+esp32:
+  board: seeed_xiao_esp32c6
+  framework:
+    type: esp-idf
+
+# The component is fetched from GitHub, so this file alone builds in ESPHome
+# Device Builder. To build from a local checkout instead, use:
+#   source: {type: local, path: components}
+external_components:
+  - source: github://kkopachev/captain-flint@main
+    components: [stm8_dimmer]
+    refresh: 0s   # always pull the latest commit
+
+logger:
+api:
+ota:
+  - platform: esphome
+# Thread instead of Wi-Fi: talks to Home Assistant through its Thread border
+# router. thread_tlv = HA > Settings > Devices & services > Thread >
+# (your network) > (i) > "Active dataset TLVs" hex string, into secrets.yaml.
+openthread:
+  device_type: FTD      # mains powered: can act as a Thread router for others
+  tlv: !secret thread_tlv
+
+stm8_dimmer:
+  id: dimmer
+  pin: GPIO18           # XIAO pin D10 -> shifter LV1; HV1 -> JP4 PR (+1k pull-up to JP4 5V)
+  update_interval: 500ms
+  # short_pulse: 330ns  # tune if you see NACK / parity errors
+
+light:
+  - platform: stm8_dimmer
+    stm8_dimmer_id: dimmer
+    name: Light
+
+sensor:
+  - platform: stm8_dimmer
+    stm8_dimmer_id: dimmer
+    target_level:
+      name: Target level
+    current_level:
+      name: Current level
+    dip_switch:
+      name: Current preset (DIP)
+  # Long-run health: a reboot shows as uptime dropping to 0 in HA history.
+  - platform: uptime
+    name: Uptime
+    update_interval: 60s
+  # Thread link health. Parent RSSI / link quality only mean something while
+  # the device is a child (a router has no parent). The counters only grow:
+  # a jump marks a re-attach, a new parent, or a network partition change.
+  - platform: openthread_info
+    parent_average_rssi:
+      name: Thread parent RSSI
+      update_interval: 60s
+    parent_link_quality_in:
+      name: Thread parent link quality
+      update_interval: 60s
+    attach_attempts:
+      name: Thread attach attempts
+      update_interval: 60s
+    parent_changes:
+      name: Thread parent changes
+      update_interval: 60s
+    partition_id_changes:
+      name: Thread partition changes
+      update_interval: 60s
+    tx_retries:
+      name: Thread TX retries
+      update_interval: 60s
+
+# Why the ESP last rebooted (e.g. brownout), recorded in HA history.
+debug:
+  update_interval: 60s
+
+text_sensor:
+  - platform: debug
+    reset_reason:
+      name: Reset reason
+  # Thread diagnostics: role flips (router/child/detached) and address
+  # changes line up with HA dropouts in the history.
+  - platform: openthread_info
+    role:
+      name: Thread role
+      update_interval: 60s
+    rloc16:
+      name: Thread RLOC16
+      update_interval: 60s
+    ip_address:
+      name: Thread IP address
+      update_interval: 60s
+
+binary_sensor:
+  - platform: stm8_dimmer
+    stm8_dimmer_id: dimmer
+    connected:
+      name: SWIM connected
