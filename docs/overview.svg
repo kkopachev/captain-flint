@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" width="960" height="250" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>System overview: Home Assistant, Thread border router, XIAO ESP32-C6, SWIM, STM8 RAM, LED driver</title>
+  <style>
+    .card { fill: #ffffff; stroke: #d0d7de; }
+    .blk { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+    .hl { fill: #eef3fb; stroke: #3b6db3; stroke-width: 1.5; }
+    .stm { fill: #eef6ee; stroke: #6a9a6a; stroke-width: 1.5; }
+    .ttl { font-size: 14px; font-weight: 600; fill: #1f2328; }
+    .sub { font-size: 12px; fill: #57606a; }
+    .mono { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 12px; fill: #1f2328; }
+    .lnk { font-size: 11px; fill: #57606a; }
+    .arr { stroke: #57606a; stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+
+  <rect class="card" x="0.5" y="0.5" width="959" height="249" rx="10"/>
+
+  <rect class="blk" x="20" y="40" width="140" height="90" rx="6"/>
+  <text class="ttl" x="90" y="70" text-anchor="middle">Home Assistant</text>
+  <text class="sub" x="90" y="90" text-anchor="middle">ESPHome</text>
+  <text class="sub" x="90" y="106" text-anchor="middle">integration</text>
+
+  <rect class="blk" x="200" y="40" width="140" height="90" rx="6"/>
+  <text class="ttl" x="270" y="70" text-anchor="middle">Thread border</text>
+  <text class="ttl" x="270" y="88" text-anchor="middle">router</text>
+  <text class="sub" x="270" y="108" text-anchor="middle">OTBR add-on / hub</text>
+
+  <rect class="hl" x="380" y="40" width="170" height="90" rx="6"/>
+  <text class="ttl" x="465" y="70" text-anchor="middle">XIAO ESP32-C6</text>
+  <text class="sub" x="465" y="90" text-anchor="middle">ESPHome +</text>
+  <text class="mono" x="465" y="107" text-anchor="middle">stm8_dimmer</text>
+
+  <rect class="stm" x="600" y="30" width="200" height="140" rx="6"/>
+  <text class="ttl" x="700" y="54" text-anchor="middle">STM8S003 (stock fw)</text>
+  <text class="mono" x="616" y="80">$2C target level</text>
+  <text class="mono" x="616" y="100">$30 current level</text>
+  <text class="mono" x="616" y="120">$38 DIP preset</text>
+  <text class="sub" x="616" y="150">keeps running while attached</text>
+
+  <rect class="blk" x="840" y="40" width="100" height="90" rx="6"/>
+  <text class="ttl" x="890" y="70" text-anchor="middle">CC buck</text>
+  <text class="sub" x="890" y="90" text-anchor="middle">48 V</text>
+  <text class="sub" x="890" y="106" text-anchor="middle">LED</text>
+
+  <path class="arr" d="M162 85 H198" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text class="lnk" x="180" y="148" text-anchor="middle">IPv6</text>
+  <path class="arr" d="M342 85 H378" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text class="lnk" x="360" y="148" text-anchor="middle">Thread</text>
+  <text class="lnk" x="360" y="162" text-anchor="middle">802.15.4</text>
+  <path class="arr" d="M552 85 H598" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text class="lnk" x="575" y="148" text-anchor="middle">SWIM</text>
+  <text class="lnk" x="575" y="162" text-anchor="middle">via BSS138</text>
+  <path class="arr" d="M802 85 H838" marker-end="url(#a)"/>
+  <text class="lnk" x="820" y="148" text-anchor="middle">PWM</text>
+
+  <rect class="blk" x="640" y="196" width="120" height="34" rx="6"/>
+  <text class="ttl" x="700" y="218" text-anchor="middle">push button</text>
+  <path class="arr" d="M700 194 V172" marker-end="url(#a)"/>
+
+  <text class="sub" x="20" y="200">Every 500 ms the ESP reads target, current and DIP over SWIM;</text>
+  <text class="sub" x="20" y="218">the light entity writes the target level. Flash is never written:</text>
+  <text class="sub" x="20" y="236">the stock firmware stays as it is.</text>
+</svg>

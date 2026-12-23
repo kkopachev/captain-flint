@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 200" width="960" height="200" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>SWIM low-speed bit timing: a 1 is a short low pulse, a 0 a long one, in a 2.75 microsecond bit</title>
+  <style>
+    .card { fill: #ffffff; stroke: #d0d7de; }
+    .ttl { font-size: 14px; font-weight: 600; fill: #1f2328; }
+    .sub { font-size: 12px; fill: #57606a; }
+    .wave { fill: none; stroke: #1a7f37; stroke-width: 3; stroke-linejoin: round; }
+    .grid { stroke: #d0d7de; stroke-width: 1; stroke-dasharray: 4 4; }
+    .dim { stroke: #57606a; stroke-width: 1.2; fill: none; }
+  </style>
+  <defs>
+    <marker id="t" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="959" height="199" rx="10"/>
+
+  <!-- scale: 2.75 us = 330 px  (120 px/us) -->
+  <!-- bit "1" -->
+  <g transform="translate(60 0)">
+    <text class="ttl" x="0" y="34">bit "1"</text>
+    <line class="grid" x1="0" y1="50" x2="0" y2="150"/>
+    <line class="grid" x1="330" y1="50" x2="330" y2="150"/>
+    <path class="wave" d="M-30 60 H0 V120 H30 V60 H330 V120 H350"/>
+    <text class="sub" x="38" y="140">~250 ns low</text>
+    <path class="dim" d="M0 168 H330" marker-start="url(#t)" marker-end="url(#t)"/>
+    <text class="sub" x="165" y="186" text-anchor="middle">2.75 µs</text>
+    <text class="sub" x="40" y="80">line released, pull-ups bring it high</text>
+  </g>
+
+  <!-- bit "0" -->
+  <g transform="translate(540 0)">
+    <text class="ttl" x="0" y="34">bit "0"</text>
+    <line class="grid" x1="0" y1="50" x2="0" y2="150"/>
+    <line class="grid" x1="330" y1="50" x2="330" y2="150"/>
+    <path class="wave" d="M-30 60 H0 V120 H300 V60 H330 V120 H350"/>
+    <text class="sub" x="150" y="140" text-anchor="middle">~2.5 µs low</text>
+    <path class="dim" d="M0 168 H330" marker-start="url(#t)" marker-end="url(#t)"/>
+    <text class="sub" x="165" y="186" text-anchor="middle">2.75 µs</text>
+  </g>
+</svg>

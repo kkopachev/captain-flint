@@ -11,8 +11,8 @@
 namespace esphome {
 namespace stm8_dimmer {
 
-// Facts about the stock "EN1427" STM8S003 CC-driver firmware (see
-// stm8s003_annotated.asm header). All values are big-endian 16-bit.
+// Facts about the stock "EN1427" STM8S003 CC-driver firmware, found by
+// disassembling it. All values are big-endian 16-bit.
 static constexpr uint32_t ADDR_TARGET_LEVEL = 0x002C;   // 0 = off, 110..2500
 static constexpr uint32_t ADDR_CURRENT_LEVEL = 0x0030;  // fades toward target
 static constexpr uint32_t ADDR_DIP_VALUE = 0x0038;      // 0..15

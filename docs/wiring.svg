@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Wiring: dimmer JP4 and 48 V input to Pololu D36V6F5, BSS138 level shifter and Seeed XIAO ESP32-C6</title>
+  <style>
+    .card { fill: #ffffff; stroke: #d0d7de; }
+    .pcb { fill: #eef6ee; stroke: #6a9a6a; stroke-width: 1.5; }
+    .blk { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+    .xiao { fill: #eef3fb; stroke: #3b6db3; stroke-width: 1.5; }
+    .ttl { font-size: 15px; font-weight: 600; fill: #1f2328; }
+    .sub { font-size: 12px; fill: #57606a; }
+    .pin { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 13px; fill: #1f2328; }
+    .note { font-size: 12px; fill: #57606a; }
+    .w { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .v48 { stroke: #cf222e; }
+    .v5 { stroke: #e16f24; }
+    .v33 { stroke: #0969da; }
+    .sig { stroke: #1a7f37; }
+    .gnd { stroke: #24292f; }
+    .nc { stroke: #8c959f; stroke-width: 2; fill: none; }
+    .pad { fill: #ffffff; stroke: #57606a; stroke-width: 1.5; }
+    .dot { fill: #24292f; }
+  </style>
+
+  <rect class="card" x="0.5" y="0.5" width="959" height="619" rx="10"/>
+  <text class="ttl" x="24" y="34" font-size="18">Final wiring (installed in the lamp)</text>
+
+  <!-- ===== Dimmer PCB ===== -->
+  <rect class="pcb" x="20" y="56" width="250" height="474" rx="8"/>
+  <text class="ttl" x="36" y="80">FLOS EN1427 dimmer</text>
+  <text class="sub" x="36" y="97">STM8S003 at 5 V, stock firmware</text>
+
+  <!-- input terminal -->
+  <rect class="blk" x="40" y="110" width="160" height="70" rx="5"/>
+  <text class="sub" x="50" y="128">48 V input terminal</text>
+  <text class="pin" x="120" y="150" text-anchor="end">+48 V</text>
+  <text class="pin" x="120" y="172" text-anchor="end">−</text>
+  <circle class="pad" cx="200" cy="146" r="5"/>
+  <circle class="pad" cx="200" cy="168" r="5"/>
+
+  <!-- JP4 -->
+  <rect class="blk" x="40" y="300" width="160" height="200" rx="5"/>
+  <text class="sub" x="50" y="318">JP4 (SWIM header)</text>
+  <text class="sub" x="50" y="334">order from PCB edge</text>
+  <text class="pin" x="186" y="365" text-anchor="end">RST</text>
+  <text class="pin" x="186" y="405" text-anchor="end">0V</text>
+  <text class="pin" x="186" y="445" text-anchor="end">PR</text>
+  <text class="pin" x="186" y="485" text-anchor="end">5V</text>
+  <circle class="pad" cx="200" cy="361" r="5"/>
+  <circle class="pad" cx="200" cy="401" r="5"/>
+  <circle class="pad" cx="200" cy="441" r="5"/>
+  <circle class="pad" cx="200" cy="481" r="5"/>
+  <text class="note" x="36" y="520">PR = SWIM (PD1)</text>
+
+  <!-- ===== Pololu ===== -->
+  <rect class="blk" x="380" y="66" width="190" height="144" rx="5"/>
+  <text class="ttl" x="475" y="90" text-anchor="middle">Pololu D36V6F5</text>
+  <text class="sub" x="475" y="107" text-anchor="middle">48 V → 5 V step-down</text>
+  <text class="sub" x="475" y="123" text-anchor="middle">(50 V max input)</text>
+  <text class="pin" x="390" y="150">VIN</text>
+  <text class="pin" x="390" y="172">GND</text>
+  <text class="pin" x="560" y="150" text-anchor="end">VOUT 5V</text>
+  <text class="pin" x="475" y="200" text-anchor="middle">SHDN</text>
+  <circle class="pad" cx="380" cy="146" r="5"/>
+  <circle class="pad" cx="380" cy="168" r="5"/>
+  <circle class="pad" cx="570" cy="146" r="5"/>
+  <circle class="pad" cx="475" cy="210" r="5"/>
+  <path class="nc" d="M475 215 v14 M468 222 l14 14 M482 222 l-14 14"/>
+  <text class="note" x="490" y="236">not connected</text>
+
+  <!-- ===== BSS138 shifter ===== -->
+  <rect class="blk" x="390" y="330" width="170" height="190" rx="5"/>
+  <text class="ttl" x="475" y="354" text-anchor="middle">BSS138 shifter</text>
+  <text class="sub" x="475" y="371" text-anchor="middle">1 channel used</text>
+  <text class="pin" x="400" y="405">GND</text>
+  <text class="pin" x="400" y="445">HV1</text>
+  <text class="pin" x="400" y="485">HV</text>
+  <text class="pin" x="550" y="405" text-anchor="end">LV</text>
+  <text class="pin" x="550" y="445" text-anchor="end">LV1</text>
+  <circle class="pad" cx="390" cy="401" r="5"/>
+  <circle class="pad" cx="390" cy="441" r="5"/>
+  <circle class="pad" cx="390" cy="481" r="5"/>
+  <circle class="pad" cx="560" cy="401" r="5"/>
+  <circle class="pad" cx="560" cy="441" r="5"/>
+  <text class="sub" x="475" y="508" text-anchor="middle">5 V side · 3.3 V side</text>
+
+  <!-- ===== XIAO ===== -->
+  <rect class="xiao" x="700" y="100" width="230" height="420" rx="8"/>
+  <text class="ttl" x="815" y="124" text-anchor="middle">Seeed XIAO ESP32-C6</text>
+  <text class="sub" x="815" y="141" text-anchor="middle">on top of the dimmer board</text>
+  <text class="pin" x="712" y="150">5V</text>
+  <text class="pin" x="712" y="188">GND</text>
+  <text class="pin" x="712" y="405">3V3</text>
+  <text class="pin" x="712" y="445">D10</text>
+  <text class="sub" x="752" y="445">GPIO18 · SWIM</text>
+  <circle class="pad" cx="700" cy="146" r="5"/>
+  <circle class="pad" cx="700" cy="184" r="5"/>
+  <circle class="pad" cx="700" cy="401" r="5"/>
+  <circle class="pad" cx="700" cy="441" r="5"/>
+  <text class="note" x="815" y="290" text-anchor="middle">Thread radio</text>
+  <text class="note" x="815" y="306" text-anchor="middle">(no Wi-Fi in this build)</text>
+
+  <!-- ===== Wires ===== -->
+  <!-- 48 V -->
+  <path class="w v48" d="M205 146 H375"/>
+  <!-- ground: input − to Pololu GND, bus down to JP4 0V / shifter GND, over to XIAO GND -->
+  <path class="w gnd" d="M205 168 H375"/>
+  <path class="w gnd" d="M300 168 V401"/>
+  <path class="w gnd" d="M205 401 H385"/>
+  <path class="w gnd" d="M300 268 H640 V184 H695"/>
+  <circle class="dot" cx="300" cy="168" r="4.5"/>
+  <circle class="dot" cx="300" cy="268" r="4.5"/>
+  <circle class="dot" cx="300" cy="401" r="4.5"/>
+  <!-- 5 V from Pololu to XIAO -->
+  <path class="w v5" d="M575 146 H695"/>
+  <!-- JP4 5V to HV reference -->
+  <path class="w v5" d="M205 481 H385"/>
+  <!-- SWIM -->
+  <path class="w sig" d="M205 441 H385"/>
+  <path class="w sig" d="M565 441 H695"/>
+  <!-- 3.3 V reference -->
+  <path class="w v33" d="M565 401 H695"/>
+  <!-- added 1 k pull-up between HV1 and HV -->
+  <circle class="dot" cx="340" cy="441" r="4.5"/>
+  <circle class="dot" cx="340" cy="481" r="4.5"/>
+  <path class="w gnd" stroke-width="2" d="M340 441 V449 M340 473 V481"/>
+  <rect x="333" y="449" width="14" height="24" fill="#fff8c5" stroke="#24292f" stroke-width="1.5"/>
+  <text class="pin" x="322" y="466" text-anchor="end" font-weight="600">1 kΩ</text>
+  <!-- RST not connected -->
+  <path class="nc" d="M205 361 H226 M219 354 l14 14 M233 354 l-14 14"/>
+  <text class="note" x="240" y="365">n/c</text>
+
+  <!-- ===== Notes ===== -->
+  <text class="note" x="312" y="295">JP4 0V and the input − are the same net on the PCB;</text>
+  <text class="note" x="312" y="311">the 0V wire keeps the SWIM return path short.</text>
+
+  <!-- ===== Legend ===== -->
+  <g transform="translate(24 560)">
+    <path class="w v48" d="M0 0 h28"/><text class="note" x="36" y="4">48 V</text>
+    <path class="w v5" d="M90 0 h28"/><text class="note" x="126" y="4">5 V</text>
+    <path class="w v33" d="M175 0 h28"/><text class="note" x="211" y="4">3.3 V (LV reference)</text>
+    <path class="w sig" d="M350 0 h28"/><text class="note" x="386" y="4">SWIM signal</text>
+    <path class="w gnd" d="M480 0 h28"/><text class="note" x="516" y="4">ground</text>
+    <rect x="590" y="-8" width="10" height="16" fill="#fff8c5" stroke="#24292f" stroke-width="1.5"/>
+    <text class="note" x="608" y="4">added 1 kΩ (module's 10 kΩ is too weak)</text>
+  </g>
+  <text class="note" x="24" y="596">The XIAO's 5V pin feeds its on-board 3.3 V regulator. The shifter's HV reference only draws microamps from JP4 5V.</text>
+</svg>
